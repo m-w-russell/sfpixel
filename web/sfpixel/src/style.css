@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: #333333;
+  background: linear-gradient(360deg,rgba(51, 51, 51, 1) 0%, rgba(79, 79, 79, 1) 100%);
+  color: #f5f7fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#app {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.app-header {
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: -0.05em;
+}
+
+.app-header p {
+  margin: 6px 0 0;
+  color: #aab3c2;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  position: relative;
+  /* This color becomes the 3D "side" or depth */
+  background: #1c1c1c;
+  /*border: 1px solid #8c8c8c;*/
+  border-radius: 8px; /* The outer corner radius */
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.44);
+
+  /* Create space at the bottom for the 3D edge to show */
+  padding-bottom: 20px;
+  /* Ensure children don't bleed into the 3D edge */
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  /* Position the surface relative to the panel */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 20px; /* Pull the bottom up to reveal the 3D base */
+
+  /* The "Flat Part" styling */
+  background: linear-gradient(to bottom, #676767, #5a5a5a);
+  border-radius: 7px; /* Slightly smaller to fit inside the parent border */
+  border: 1px solid #959595;
+  z-index: 0;
+  pointer-events: none; /* Let clicks pass through to content */
+}
+
+/* Ensure your actual content sits ABOVE the background layer */
+.panel > * {
+  position: relative;
+  z-index: 1;
+}
+.preview-panel {
+  padding: 18px;
+
+}
+
+.controls-panel {
+  padding: 22px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.panel-header h2 {
+  margin: 0;
+}
+
+#status {
+  color: #ff8100;
+  font-size: 14px;
+}
+
+.canvas-container {
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  border-radius: 16px;
+  background:
+    linear-gradient(45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.035) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.035) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  background-color: #18110a;
+  margin-bottom: 16px;
+}
+
+#empty-state {
+  color: #778195;
+  text-align: center;
+  padding: 24px;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  background: #000;
+
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field span {
+  font-size: 13px;
+  color: #c3cad8;
+}
+
+.field small {
+  color: #8d96a8;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+  width: 100%;
+  color: #f5f7fb;
+  background: #222222;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  padding: 11px 12px;
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #54c6ff;
+  box-shadow: 0 0 0 3px rgba(84, 198, 255, 0.15);
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  border: 0;
+  border-radius: 3px;
+  padding: 13px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.primary {
+  color: #071018;
+  background: #ffe88a;
+  background: radial-gradient(circle,rgba(255, 232, 138, 1) 0%, rgba(255, 220, 43, 1) 65%, rgba(255, 162, 0, 1) 100%);
+}
+
+button.secondary {
+  color: #eaf0fb;
+  background: rgba(35, 35, 35, 0.65);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-container {
+    min-height: 360px;
+  }
+}

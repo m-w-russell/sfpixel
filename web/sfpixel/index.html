@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sfpixel</title>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div>
+        <h1>sfpixel</h1>
+        <p>Convert images into Satisfactory sign blueprints.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel preview-panel">
+          <div class="panel-header">
+            <h2>Preview</h2>
+            <span id="status">No image loaded</span>
+          </div>
+
+          <div id="image-container" class="canvas-container">
+            <div id="empty-state">
+              Upload an image to preview the pixel blueprint.
+            </div>
+          </div>
+
+        </section>
+
+      <section class="panel controls-panel">
+        <h2>Export Settings</h2>
+
+        <label class="field">
+          <span>Image</span>
+          <input id="image-upload" type="file" accept="image/*" />
+        </label>
+
+        <label class="field">
+          <span>Export name</span>
+          <input id="export-name" type="text" value="pixels" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Width</span>
+            <input id="grid-width" type="number" value="40" min="1" max="80" />
+          </label>
+
+          <label class="field">
+            <span>Height</span>
+            <input id="grid-height" type="number" value="40" min="1" max="80" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Brightness</span>
+          <input id="brightness" type="range" min="0.02" max="0.4" step="0.01" value="0.10" />
+          <small><span id="brightness-value">0.10</span>x</small>
+        </label>
+
+        <label class="field">
+          <span>Sign spacing cm</span>
+          <input id="spacing" type="number" value="100" min="1" />
+        </label>
+
+        <div class="actions">
+          <button id="generate" class="secondary">Generate Preview</button>
+          <button id="build" class="primary" style="margin-bottom: 23px;">Export Blueprint</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
